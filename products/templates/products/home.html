@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Главная</title>
+</head>
+<body>
+    <h1>Магазин</h1>
+    <ul>
+        {% for product in products %}
+        <li>
+            <a href="{% url 'products:product_detail' product.id %}">
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" width="150">
+                <p>{{ product.name }}</p>
+                <p>Цена: {{ product.price }} ₽</p>
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

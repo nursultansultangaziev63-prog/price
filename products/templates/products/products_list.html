@@ -1,0 +1,13 @@
+<!-- shop/products/templates/products/product_list.html -->
+{% extends 'products/base.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<h1>Список товаров</h1>
+{% for product in products %}
+    <p>{{ product.title }} - {{ product.price }} ₽</p>
+{% empty %}
+    <p>Товаров нет</p>
+{% endfor %}
+{% endblock %}
